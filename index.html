@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pirineos · 4 días (12–15 sept 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1EDE1;
+    --card:#FBF9F2;
+    --ink:#16241E;
+    --ink-soft:#4C574E;
+    --pine:#1E5B49;
+    --glacier:#2C8A8A;
+    --glacier-deep:#1F6B6B;
+    --clay:#BE5630;
+    --gold:#B98A24;
+    --line:#E1DAC7;
+    --line-soft:#EBE5D6;
+    --ok:#2F7D4F;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+    line-height:1.55;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px 80px}
+
+  /* ---- HERO ---- */
+  .hero{
+    position:relative;
+    margin:0 -20px 34px;
+    padding:56px 24px 40px;
+    background:var(--pine);
+    color:#F3EEDF;
+    overflow:hidden;
+  }
+  .hero svg{position:absolute;inset:0;width:100%;height:100%;opacity:.22}
+  .hero-inner{position:relative;z-index:1;max-width:720px;margin:0 auto}
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:#9FD6C6;margin:0 0 14px;
+  }
+  .hero h1{
+    font-family:"Fraunces",serif;font-weight:600;
+    font-size:clamp(2.4rem,9vw,3.6rem);line-height:.98;
+    margin:0 0 16px;letter-spacing:-.01em;
+  }
+  .hero h1 em{font-style:italic;color:#7FC7BE;font-weight:400}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:8px 22px;
+    font-size:.92rem;color:#CFE6DD;margin-top:6px;
+  }
+  .hero-meta b{color:#F3EEDF;font-weight:600}
+
+  /* ---- SECTION HEADINGS ---- */
+  .sec-label{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--glacier-deep);
+    display:flex;align-items:center;gap:12px;
+    margin:44px 0 18px;
+  }
+  .sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* ---- RESERVATIONS ---- */
+  .resv{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:6px 4px;
+  }
+  .resv-row{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:14px 16px;border-bottom:1px solid var(--line-soft);
+  }
+  .resv-row:last-child{border-bottom:none}
+  .tag{
+    flex:none;font-family:"IBM Plex Mono",monospace;font-size:.66rem;
+    letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+    padding:5px 9px;border-radius:999px;margin-top:2px;white-space:nowrap;
+  }
+  .tag.done{background:#E1F0E5;color:var(--ok)}
+  .tag.todo{background:#F6E4D8;color:var(--clay)}
+  .tag.info{background:#DCEEEE;color:var(--glacier-deep)}
+  .resv-row b{font-weight:600}
+  .resv-row small{display:block;color:var(--ink-soft);font-size:.86rem;margin-top:2px}
+  a{color:var(--glacier-deep);text-decoration:none;border-bottom:1px solid #B7DAD5}
+  a:hover{color:var(--pine)}
+
+  /* ---- DAY TIMELINE ---- */
+  .day{
+    position:relative;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:22px 22px 20px;margin-bottom:20px;
+  }
+  .day-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+  .day-num{
+    font-family:"IBM Plex Mono",monospace;font-weight:600;
+    font-size:.74rem;letter-spacing:.14em;color:#fff;
+    background:var(--glacier-deep);padding:4px 10px;border-radius:8px;
+  }
+  .day-date{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--ink-soft);letter-spacing:.02em}
+  .day h2{
+    font-family:"Fraunces",serif;font-weight:600;
+    font-size:1.6rem;line-height:1.1;margin:10px 0 2px;letter-spacing:-.01em;
+  }
+  .depart{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:500;
+    color:var(--clay);background:#F7E7DC;
+    padding:6px 12px;border-radius:999px;margin:12px 0 6px;
+  }
+  .depart svg{width:14px;height:14px;flex:none}
+
+  .block{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+  .block:first-of-type{border-top:none;padding-top:6px;margin-top:12px}
+  .block-when{
+    font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--glacier-deep);margin-bottom:6px;
+  }
+  .block h3{
+    font-family:"Fraunces",serif;font-weight:600;font-size:1.14rem;
+    margin:0 0 8px;letter-spacing:-.01em;
+  }
+  .day p{margin:8px 0;color:var(--ink-soft)}
+  .day p strong,.block p strong{color:var(--ink);font-weight:600}
+  ul.clean{list-style:none;padding:0;margin:10px 0}
+  ul.clean li{
+    position:relative;padding:5px 0 5px 22px;color:var(--ink-soft);
+  }
+  ul.clean li::before{
+    content:"";position:absolute;left:2px;top:13px;
+    width:6px;height:6px;border-radius:50%;background:var(--glacier);
+  }
+  ul.clean li b{color:var(--ink);font-weight:600}
+
+  .note{
+    display:flex;gap:11px;align-items:flex-start;
+    background:#F7E7DC;border-left:3px solid var(--clay);
+    border-radius:10px;padding:12px 14px;margin:14px 0 4px;
+    font-size:.92rem;color:#6b3320;
+  }
+  .note.calm{background:#DEEDED;border-left-color:var(--glacier-deep);color:#1f4d4d}
+  .note b{font-weight:700}
+  .note svg{width:16px;height:16px;flex:none;margin-top:2px}
+
+  .stat-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+  .stat{
+    font-family:"IBM Plex Mono",monospace;font-size:.76rem;
+    background:#EFEAD9;color:var(--ink);padding:6px 11px;border-radius:8px;
+  }
+  .stat b{color:var(--glacier-deep)}
+
+  /* ---- QUICK REF ---- */
+  table{width:100%;border-collapse:collapse;font-size:.92rem;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line-soft)}
+  th{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--glacier-deep);font-weight:600;background:#F5F1E4}
+  tr:last-child td{border-bottom:none}
+  td.time{font-family:"IBM Plex Mono",monospace;color:var(--ink);white-space:nowrap}
+
+  .pack{display:grid;gap:12px}
+  .pack-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .pack-card h4{font-family:"Fraunces",serif;font-weight:600;font-size:1.02rem;margin:0 0 6px}
+  .pack-card p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+  .contacts{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 4px}
+  .contacts .resv-row{align-items:center}
+  .contacts .k{font-weight:600}
+
+  footer{margin-top:40px;text-align:center;color:var(--ink-soft);
+    font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.06em}
+
+  .stays{display:grid;gap:0}
+  .stay{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .stay-tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--glacier-deep);margin-bottom:6px}
+  .stay h3{font-family:"Fraunces",serif;font-weight:600;font-size:1.35rem;margin:0 0 6px;letter-spacing:-.01em}
+  .stay p{margin:4px 0;color:var(--ink-soft);font-size:.94rem}
+  .stay .stay-note{font-size:.88rem}
+  .switch{display:flex;align-items:center;gap:10px;justify-content:center;
+    font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.08em;
+    color:var(--clay);padding:14px 8px}
+  .switch svg{width:15px;height:15px;flex:none}
+
+  @media (prefers-reduced-motion:no-preference){
+    .day,.resv,.hero-inner{animation:rise .5s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  }
+  @media print{
+    body{background:#fff}
+    .hero{background:#fff;color:#000;border-bottom:2px solid #000}
+    .hero svg{display:none}.hero h1 em{color:#000}.eyebrow{color:#555}
+    .day,.resv,table,.contacts{border-color:#ccc}
+    a{color:#000}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg viewBox="0 0 720 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#8FD0C2" stroke-width="1.2">
+      <path d="M-20,240 C120,180 220,250 360,190 S560,150 740,210"/>
+      <path d="M-20,210 C120,150 220,220 360,160 S560,120 740,180"/>
+      <path d="M-20,180 C130,120 230,190 360,130 S560,90 740,150"/>
+      <path d="M-20,150 C140,95 240,160 360,100 S560,62 740,120"/>
+      <path d="M-20,120 C150,70 250,130 360,72 S560,36 740,92"/>
+      <path d="M-20,270 C120,215 220,285 360,225 S560,185 740,245"/>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <p class="eyebrow">Guía de viaje · Pirineo aragonés + Ossau</p>
+    <h1>Cuatro días<br><em>entre valles</em></h1>
+    <div class="hero-meta">
+      <span><b>12–18 sept 2026</b></span>
+      <span>Base 1 · <b>Panticosa</b> (12–14)</span>
+      <span>Base 2 · <b>Belsierre</b> (15–17)</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- RESERVATIONS -->
+  <div class="sec-label">Reservas — revisar primero</div>
+  <div class="resv">
+    <div class="resv-row">
+      <span class="tag done">Hecho</span>
+      <div><b>Tren d'Artouste</b> — 13/9, 11:00 · 2 adultos · 28 € c/u
+        <small>Billete no reembolsable. Modificar cuesta 8 €/billete.</small></div>
+    </div>
+    <div class="resv-row">
+      <span class="tag todo">Reservar</span>
+      <div><b>Cuevas de las Güixas (Villanúa)</b> — en <a href="https://turismovillanua.es">turismovillanua.es</a>
+        <small>Siempre guiada y con reserva. 1 h 15 · ~8,50 €. Confirma que operen el <b>lunes 14</b>.</small></div>
+    </div>
+    <div class="resv-row">
+      <span class="tag todo">Reservar</span>
+      <div><b>Tirolina Valle de Tena</b> — en <a href="https://tirolinavalledetena.com">tirolinavalledetena.com</a>
+        <small>Peso 40–120 kg. Presentarse en la oficina de Hoz de Jaca 10 min antes.</small></div>
+    </div>
+    <div class="resv-row">
+      <span class="tag info">Sin reserva</span>
+      <div><b>Estación de Canfranc — exterior</b> — libre y gratis
+        <small>El interior solo con guía (mié–dom): el lunes probablemente no hay. Si la hubiera, bonus.</small></div>
+    </div>
+    <div class="resv-row">
+      <span class="tag info">Sin reserva</span>
+      <div><b>Cola de Caballo (bus de Torla)</b> — billete solo en taquilla
+        <small>No hay venta online. En parking: efectivo o tarjeta. Bajada en la Pradera: solo efectivo.</small></div>
+    </div>
+  </div>
+
+  <!-- STAYS -->
+  <div class="sec-label">Dónde dormimos</div>
+  <div class="stays">
+    <div class="stay">
+      <div class="stay-tag">Base 1 · noches 12 · 13 · 14</div>
+      <h3>Panticosa</h3>
+      <p>Apartamento · 2 dorm · 5 camas · <a href="https://www.airbnb.es/rooms/670001173536955830">ver en Airbnb</a></p>
+      <p class="stay-note">Desde aquí salimos a Artouste (13) y a Villanúa · Canfranc · tirolina (14).</p>
+    </div>
+    <div class="switch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      Día 15 · cambio de base tras la Cola de Caballo
+    </div>
+    <div class="stay">
+      <div class="stay-tag">Base 2 · noches 15 · 16 · 17</div>
+      <h3>Belsierre · Valle de Pineta</h3>
+      <p>Apartamento · 1 dorm · 2 camas · <a href="https://www.airbnb.es/rooms/660747552986171172">ver en Airbnb</a></p>
+      <p class="stay-note">Llegada la tarde/noche del 15 tras la ruta (~1 h 20–30 desde Torla).</p>
+      <p class="stay-note"><b>Compra:</b> día a día en Parzán (Súper Hermanos Vidallé, ~10 min) o Bielsa; compra grande en Aínsa. Truco: hazla el <b>día 15 de camino</b>, que pasas por Aínsa.</p>
+    </div>
+  </div>
+
+  <!-- DAY 12 -->
+  <div class="sec-label">El plan, día a día</div>
+
+  <article class="day">
+    <div class="day-head">
+      <span class="day-num">DÍA 12</span>
+      <span class="day-date">Sábado · llegada a Panticosa</span>
+    </div>
+    <h2>Aterrizar sin prisa</h2>
+
+    <div class="block">
+      <div class="block-when">Al llegar · compra</div>
+      <h3>Supermercado Coaliment</h3>
+      <p>C. San Miguel · abierto todos los días <strong>8:30–22:30</strong>.</p>
+      <div class="note calm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span>Es el único súper del pueblo y de montaña: precios altos. Si venís desde abajo, haced la compra grande en <b>Sabiñánigo o Biescas</b> y dejad el Coaliment para el día a día.</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-when">Tarde · sin moverse mucho</div>
+      <h3>Elige un plan tranquilo</h3>
+      <ul class="clean">
+        <li><b>Ibón de Piedrafita</b> — ~10 min en coche. Paseo fácil a un lago glaciar, muy familiar. La mejor opción si llegáis cansados.</li>
+        <li><b>Balneario de Panticosa</b> — 7 km valle arriba, entorno espectacular entre tresmiles. Pasear el lago o darse el spa (Termas de Tiberio).</li>
+        <li><b>Casco de Panticosa</b> — patearlo y tomar algo. Esfuerzo cero.</li>
+      </ul>
+      <p><strong>Para cenar:</strong> Casa Belío (muy valorado), Peña Blanca, o La Brasserie / El Lago si subís al balneario.</p>
+    </div>
+  </article>
+
+  <!-- DAY 13 -->
+  <article class="day">
+    <div class="day-head">
+      <span class="day-num">DÍA 13</span>
+      <span class="day-date">Domingo · Francia (valle de Ossau)</span>
+    </div>
+    <h2>Tren d'Artouste</h2>
+    <p>Uno de los trenes turísticos más altos de Europa, a casi 2.000 m. Reserva a las <strong>11:00</strong> desde la estación de Fabrèges (Laruns).</p>
+    <div class="depart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      Sal de Panticosa 9:00–9:15 · cruzas el Col du Pourtalet
+    </div>
+    <div class="stat-row">
+      <span class="stat">Panticosa → Fabrèges · <b>~45–50 min</b></span>
+      <span class="stat">Excursión total · <b>~3 h 30</b></span>
+    </div>
+
+    <div class="block">
+      <div class="block-when">Cómo funciona</div>
+      <p><strong>Primero telecabina, luego tren.</strong> Telecabina (10–15 min) sube de 1.250 a 1.950 m → tren 55 min bordeando la montaña → 20 min andando al Lago de Artouste → 1 h 40 libre arriba (temporada baja) → vuelta. Terminarás sobre las <strong>14:30–15:00</strong>.</p>
+      <p>Parking gratuito a pie de telecabina. Llega hacia las 10:00 para ir con margen.</p>
+    </div>
+
+    <div class="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <span>La telecabina <b>puede cerrar por viento o mal tiempo</b>. Comprueba el estado en <a href="https://www.artouste.fr">artouste.fr</a> la mañana antes de conducir.</span>
+    </div>
+
+    <div class="block">
+      <div class="block-when">Comer · tarde libre</div>
+      <p>Arriba tienes el <strong>Snack du Lac</strong>. Al bajar te sobra la tarde: parar en el <strong>Col du Pourtalet</strong> (vistas al Pic du Midi d'Ossau), el <strong>Mountain Kart</strong> de Artouste (25 €), o vuelta tranquila.</p>
+    </div>
+  </article>
+
+  <!-- DAY 14 -->
+  <article class="day">
+    <div class="day-head">
+      <span class="day-num">DÍA 14</span>
+      <span class="day-date">Lunes · Villanúa · Canfranc · Tena</span>
+    </div>
+    <h2>Cuevas, estación y tirolina</h2>
+    <div class="depart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      Sal de Panticosa ~9:15 hacia Villanúa
+    </div>
+
+    <div class="block">
+      <div class="block-when">Media mañana</div>
+      <h3>Cuevas de las Güixas · Villanúa</h3>
+      <div class="stat-row">
+        <span class="stat">Desde Panticosa · <b>~45–50 min</b></span>
+        <span class="stat">Visita · <b>1 h 15 · ~8,50 €</b></span>
+      </div>
+      <p>Gruta kárstica bajo el macizo de Collarada, con estalactitas y leyenda de brujas. Te queda de camino, justo antes de Canfranc.</p>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <span>Siempre guiada y con <b>reserva previa</b> (<a href="https://turismovillanua.es">turismovillanua.es</a>). Punto de encuentro: Centro de Interpretación Subterránea (Oficina de Turismo). Reserva ~10:00 y <b>confirma que operen el lunes</b>.</span>
+      </div>
+      <p>Se sube a la cueva por un tramo del Camino de Santiago. Lleva ropa de abrigo: dentro hace fresco todo el año.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-when">Mediodía</div>
+      <h3>Estación de Canfranc — por fuera</h3>
+      <div class="stat-row">
+        <span class="stat">Villanúa → Canfranc · <b>~10 min</b></span>
+        <span class="stat">Exterior · <b>libre y gratis</b></span>
+      </div>
+      <p>La fachada Belle Époque de 300 m entre montañas: lo más icónico se ve por libre. Pasea el edificio histórico y la nueva estación, y comed en Canfranc o Villanúa.</p>
+      <div class="note calm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span>El <b>interior</b> solo se ve con visita guiada (mié–dom), así que el lunes probablemente no hay. Si al mirar <a href="https://www.canfranc.es">canfranc.es</a> la hubiera, cógela como bonus.</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-when">Tarde</div>
+      <h3>Tirolina Valle de Tena · Hoz de Jaca</h3>
+      <div class="stat-row">
+        <span class="stat">Al lado de Panticosa · <b>~15–20 min</b></span>
+        <span class="stat">Sept · <b>~10:00–18:00</b></span>
+        <span class="stat">~18–22 €</span>
+      </div>
+      <p>La tirolina doble más larga de Europa: 950 m sobre el embalse de Búbal, hasta 90 km/h. Al volver de Canfranc te queda de paso.</p>
+      <div class="note calm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span>Reserva online y preséntate en la oficina de Hoz de Jaca <b>10 min antes</b>. Salto sobre las <b>16:30–17:00</b> y vas sobrado. Peso 40–120 kg (varía con el viento).</span>
+      </div>
+      <p><strong>Cerca:</strong> el pueblo de Hoz de Jaca y su mirador, o el Parque Faunístico Lacuniacha (2–3 h, solo si recortáis Canfranc).</p>
+    </div>
+  </article>
+
+  <!-- DAY 15 -->
+  <article class="day">
+    <div class="day-head">
+      <span class="day-num">DÍA 15</span>
+      <span class="day-date">Martes · Ordesa + traslado</span>
+    </div>
+    <h2>Cola de Caballo, y a la segunda base</h2>
+    <p>Dejáis Panticosa. Ruta reina de Ordesa y, al terminar, coche hacia Belsierre.</p>
+    <div class="depart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      Sal de Panticosa 6:00–6:30 · con el coche ya cargado
+    </div>
+
+    <div class="block">
+      <div class="block-when">Acceso · bus obligatorio</div>
+      <p>Del 1 al 27 sept el acceso a la Pradera es <strong>solo en bus lanzadera</strong> desde Torla. Primera subida 6:00, última 18:00, última bajada 21:00. Taquilla abre 5:45.</p>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <span>Aforo del valle: <b>1.800 personas</b>. Al llenarse, se suspende el bus. Coge uno de los primeros (7:30–8:00) para asegurar plaza y tiempo.</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-when">La ruta</div>
+      <p>Pradera → Cola de Caballo, <strong>~17–20 km ida y vuelta</strong>, 5–6 h. Sin dificultad técnica, pero larga.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-when">Cálculo del día</div>
+      <table>
+        <tr><td>Panticosa → Torla</td><td class="time">~45 min</td></tr>
+        <tr><td>Parking + taquilla + bus</td><td class="time">~30–45 min</td></tr>
+        <tr><td>Ruta ida y vuelta</td><td class="time">5–6 h</td></tr>
+        <tr><td>Comida de camino</td><td class="time">~1 h</td></tr>
+        <tr><td>Torla → Belsierre</td><td class="time">~1 h 20–30</td></tr>
+      </table>
+      <p style="margin-top:12px">Saliendo a las 6:00–6:30 y con bus a las 7:30–8:00, terminas la ruta a media tarde y llegas a Belsierre sobre las <strong>19:00–20:30</strong>.</p>
+      <div class="note calm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span>Aparca directamente en Torla con el coche cargado (no vuelvas a Panticosa) y come ligero en <b>Torla o Broto</b> con las piernas ya cansadas.</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- DAY 16 -->
+  <article class="day">
+    <div class="day-head">
+      <span class="day-num">DÍA 16</span>
+      <span class="day-date">Miércoles · desde Belsierre</span>
+    </div>
+    <h2>Valle de Pineta</h2>
+    <p>La joya del valle, casi en la puerta. A diferencia de Ordesa, <strong>sin restricción de coche</strong>: subes directo al parking del Parador.</p>
+    <div class="stat-row">
+      <span class="stat">Belsierre → parking · <b>~30–40 min</b></span>
+      <span class="stat">Parking · <b>2–3 € (verano)</b></span>
+    </div>
+
+    <div class="block">
+      <div class="block-when">Ruta recomendada</div>
+      <h3>Cascada del Cinca + Llanos de la Larri</h3>
+      <p>Circular de <strong>~4–5 h</strong>, moderada. Cascada de 200 m de caída bajo el Monte Perdido y una pradera alpina con vistas al glaciar. Buen día "fuerte pero no brutal" tras la Cola de Caballo.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-when">Versión suave</div>
+      <p>Si venís cansados: solo <strong>Llanos de la Larri</strong> por la pista (~1,5 h de subida, familiar).</p>
+    </div>
+
+    <div class="note calm">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+      <span>Cobertura móvil escasa en el valle: descarga el track antes. Lleva agua, comida y capas.</span>
+    </div>
+  </article>
+
+  <!-- DAY 17 -->
+  <article class="day">
+    <div class="day-head">
+      <span class="day-num">DÍA 17</span>
+      <span class="day-date">Jueves · abierto · zona de Aínsa</span>
+    </div>
+    <h2>A elegir</h2>
+    <p>Tres planes, todos cerca de Belsierre. Decides según el cuerpo y —para el rafting— según el agua.</p>
+
+    <div class="block">
+      <div class="block-when">Opción A · adrenalina</div>
+      <h3>Rafting + Aínsa</h3>
+      <div class="stat-row">
+        <span class="stat">Base en Aínsa · <b>~35–40 min</b></span>
+        <span class="stat">~35–54 €</span>
+      </div>
+      <p>Descenso por la mañana (~2:30–3 h) y tarde de casco medieval + compra en Aínsa.</p>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <span>En septiembre el caudal <b>no está garantizado</b>: el Ara casi seguro no, el Cinca depende, el Ésera (Campo) es el más fiable. Confirma con <b>Aguas Blancas</b> (<a href="tel:+34974510008">974 510 008</a>). Lleva bañador, calzado que se moje y toalla.</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-when">Opción B · naturaleza</div>
+      <h3>Cañón de Añisclo</h3>
+      <p>Otro sector del Parque: carretera escénica y sendero junto al río (San Úrbez). Día tranquilo de bosque y garganta.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-when">Opción C · cultura</div>
+      <h3>Aínsa + Tella</h3>
+      <p>Uno de los pueblos medievales más bonitos de España (Plaza Mayor, castillo, murallas), con Tella de camino: ermitas, dólmenes y mirador de buitres. Ideal para patas descansadas y rematar la compra.</p>
+    </div>
+  </article>
+
+  <!-- DAY 18 -->
+  <article class="day">
+    <div class="day-head">
+      <span class="day-num">DÍA 18</span>
+      <span class="day-date">Viernes · vuelta a casa</span>
+    </div>
+    <h2>Belsierre → Madrid</h2>
+    <div class="stat-row">
+      <span class="stat">~530 km · <b>~5 h 30–6 h</b></span>
+      <span class="stat">vía Aínsa · Barbastro · Zaragoza · A-2</span>
+    </div>
+    <p>Checkout y carretera. La ruta baja por Aínsa y Barbastro hasta Zaragoza, y de ahí la A-2 directa a Madrid.</p>
+    <div class="note calm">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+      <span>Buenas paradas para comer o repostar: <b>Barbastro</b> (~1 h) o <b>Zaragoza</b> (~2 h 45). Sal con tiempo si queréis parar sin agobios.</span>
+    </div>
+  </article>
+
+  <!-- QUICK REF -->
+  <div class="sec-label">Distancias desde Panticosa</div>
+  <table>
+    <tr><th>Destino</th><th>Coche</th></tr>
+    <tr><td>Tirolina (Hoz de Jaca)</td><td class="time">~15–20 min</td></tr>
+    <tr><td>Fabrèges — Tren d'Artouste</td><td class="time">~45–50 min</td></tr>
+    <tr><td>Torla — inicio Cola de Caballo</td><td class="time">~45 min</td></tr>
+    <tr><td>Canfranc Estación</td><td class="time">~50–55 min</td></tr>
+    <tr><td>Belsierre (desde Torla)</td><td class="time">~1 h 20–30</td></tr>
+  </table>
+
+  <div class="sec-label">Distancias desde Belsierre</div>
+  <table>
+    <tr><th>Destino</th><th>Coche</th></tr>
+    <tr><td>Bielsa (súper, bares)</td><td class="time">~5–10 min</td></tr>
+    <tr><td>Parzán (Súper Vidallé)</td><td class="time">~10 min</td></tr>
+    <tr><td>Parking Valle de Pineta</td><td class="time">~30–40 min</td></tr>
+    <tr><td>Aínsa (rafting · compra · casco)</td><td class="time">~35–40 min</td></tr>
+    <tr><td>Cañón de Añisclo</td><td class="time">~45–60 min</td></tr>
+    <tr><td>Madrid (vuelta, día 18)</td><td class="time">~5 h 30–6 h</td></tr>
+  </table>
+
+  <!-- PACKING -->
+  <div class="sec-label">Qué llevar</div>
+  <div class="pack">
+    <div class="pack-card"><h4>Tren d'Artouste</h4><p>Ropa de abrigo e impermeable, calzado cerrado, protección solar. A 2.000 m hace frío aunque abajo brille el sol.</p></div>
+    <div class="pack-card"><h4>Cola de Caballo</h4><p>Agua (1,5 L+), comida, capas de ropa, botas o zapatillas de trail con buen agarre.</p></div>
+    <div class="pack-card"><h4>Cuevas de las Güixas</h4><p>Ropa de abrigo y calzado cómodo: dentro hace fresco constante todo el año.</p></div>
+    <div class="pack-card"><h4>Tirolina</h4><p>DNI. Menores de 18: consentimiento firmado de padre/tutor.</p></div>
+    <div class="pack-card"><h4>Rafting (si sale)</h4><p>Bañador, calzado que se pueda mojar y toalla. Neopreno, casco y chaleco los pone la empresa.</p></div>
+  </div>
+
+  <!-- CONTACTS -->
+  <div class="sec-label">Teléfonos y enlaces</div>
+  <div class="contacts">
+    <div class="resv-row"><span class="k">Turismo Canfranc</span>
+      <div><a href="tel:+34974373141">974 37 31 41</a> · <a href="https://www.canfranc.es">canfranc.es</a></div></div>
+    <div class="resv-row"><span class="k">Tirolina Valle de Tena</span>
+      <div><a href="https://tirolinavalledetena.com">tirolinavalledetena.com</a></div></div>
+    <div class="resv-row"><span class="k">Tren d'Artouste</span>
+      <div><a href="https://www.artouste.fr">artouste.fr</a> (estado por mal tiempo)</div></div>
+    <div class="resv-row"><span class="k">Rafting · Aguas Blancas (Aínsa)</span>
+      <div><a href="tel:+34974510008">974 510 008</a></div></div>
+    <div class="resv-row"><span class="k">Bus de Ordesa</span>
+      <div><a href="https://ordesabus.com">ordesabus.com</a></div></div>
+  </div>
+
+  <footer>Borrador para pulir · Pirineos 12–18 sept 2026</footer>
+
+</div>
+</body>
+</html>
